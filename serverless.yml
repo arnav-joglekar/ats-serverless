@@ -1,0 +1,29 @@
+service: ats-integration
+
+
+provider:
+  name: aws
+  runtime: python3.9
+
+
+plugins:
+  - serverless-wsgi
+  - serverless-python-requirements
+  - serverless-offline
+  - serverless-dotenv-plugin
+
+custom:
+  wsgi:
+    app: app.app
+  pythonRequirements:
+    dockerizePip: non-linux
+  serverless-offline:
+    noPrependStage: true
+
+functions:
+  app:
+    handler: wsgi_handler.handler
+    events:
+      - http: ANY /
+      - http: 'ANY /{proxy+}'
+

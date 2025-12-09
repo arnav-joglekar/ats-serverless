@@ -1,0 +1,25 @@
+# Serverless Framework
+.serverless/
+.serverless-wsgi
+
+# Node modules
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+.pytest_cache/
+
+# Environment Variables
+.env
+
+# Logs and Debug
+npm-debug.log*
+
+# IDEs
+.idea/
+.vscode/
+*.swp
